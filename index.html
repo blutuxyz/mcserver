@@ -4,141 +4,259 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Join MCServer for survival, skyblock, creative builds, and community events." />
+    <meta name="theme-color" content="#090d12" />
     <title>MCServer | Build Your Legend</title>
-    <style>
-      :root {
-        color-scheme: dark;
-        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-        background: #0b0d12;
-        color: #f4f7fb;
-      }
-
-      * {
-        box-sizing: border-box;
-      }
-
-      body {
-        margin: 0;
-        min-height: 100vh;
-        background: radial-gradient(circle at top, #1d3b2a 0, #0b0d12 48%);
-      }
-
-      header,
-      main,
-      footer {
-        width: min(1120px, calc(100% - 40px));
-        margin-inline: auto;
-      }
-
-      header {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding-block: 24px;
-      }
-
-      .logo {
-        font-weight: 900;
-        letter-spacing: -0.04em;
-      }
-
-      nav {
-        display: flex;
-        gap: 24px;
-      }
-
-      a {
-        color: #c8d0dc;
-        text-decoration: none;
-      }
-
-      main {
-        display: grid;
-        min-height: calc(100vh - 160px);
-        place-items: center;
-        text-align: center;
-      }
-
-      .eyebrow {
-        color: #7ee2a8;
-        font-size: 0.78rem;
-        font-weight: 800;
-        letter-spacing: 0.16em;
-        text-transform: uppercase;
-      }
-
-      h1 {
-        max-width: 800px;
-        margin: 18px auto;
-        font-size: clamp(3rem, 9vw, 6.5rem);
-        line-height: 0.95;
-        letter-spacing: -0.065em;
-      }
-
-      .intro {
-        max-width: 620px;
-        margin: 0 auto;
-        color: #b7c0ce;
-        font-size: 1.1rem;
-        line-height: 1.7;
-      }
-
-      .server-card {
-        display: flex;
-        align-items: center;
-        gap: 16px;
-        max-width: 560px;
-        margin: 36px auto 0;
-        padding: 12px;
-        border: 1px solid #344153;
-        border-radius: 16px;
-        background: #121721;
-      }
-
-      .server-card span {
-        flex: 1;
-        text-align: left;
-        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
-      }
-
-      button {
-        border: 0;
-        border-radius: 10px;
-        padding: 14px 20px;
-        background: #7ee2a8;
-        color: #07150d;
-        font: inherit;
-        font-weight: 800;
-        cursor: pointer;
-      }
-
-      footer {
-        padding-block: 24px;
-        color: #7f8a9b;
-        font-size: 0.85rem;
-        text-align: center;
-      }
-    </style>
+    <link rel="stylesheet" href="styles.css" />
+    <script src="script.js" defer></script>
   </head>
   <body>
-    <header>
-      <a class="logo" href="#">MC//SERVER</a>
-      <nav aria-label="Main navigation">
-        <a href="#features">Features</a>
-        <a href="#join">Join</a>
-      </nav>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" href="#home" aria-label="MCServer home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>MC<span class="brand-accent">SERVER</span></span>
+        </a>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+          <span class="sr-only">Toggle navigation</span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a href="#home">Home</a>
+          <a href="#features">Features</a>
+          <a href="#community">Community</a>
+          <a href="#faq">FAQ</a>
+          <a class="button button-small button-primary" href="#join-cta">Join now</a>
+        </nav>
+      </div>
     </header>
-    <main id="join">
-      <section>
-        <p class="eyebrow">Survival · Skyblock · Creative</p>
-        <h1>Build your legend.</h1>
-        <p class="intro">A fresh Minecraft experience with custom events, friendly staff, and a community that plays together.</p>
-        <div class="server-card">
-          <span>play.yourserver.net</span>
-          <button type="button" onclick="navigator.clipboard.writeText('play.yourserver.net')">Copy IP</button>
+
+    <main id="main-content">
+      <section class="hero" id="home">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="status-dot"></span> Season 1 is now live</p>
+            <h1>Build your<br /><span>legend.</span></h1>
+            <p class="hero-text">Survival, skyblock, and creative worlds with custom events, friendly staff, and a community that plays together.</p>
+            <div class="hero-actions">
+              <button class="button button-primary" type="button" data-copy-ip>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"></rect>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                <span data-copy-label>Copy server IP</span>
+              </button>
+              <a class="button button-secondary" href="#features">Explore features <span aria-hidden="true">→</span></a>
+            </div>
+            <div class="server-address">
+              <div>
+                <span class="server-label">Java Edition</span>
+                <code class="server-ip">play.yourserver.net</code>
+              </div>
+              <span class="server-status"><span class="status-dot"></span> Online</span>
+            </div>
+            <p class="hero-note">New players welcome. Just bring your imagination.</p>
+          </div>
+
+          <div class="hero-visual">
+            <div class="world-card">
+              <div class="world-card-header">
+                <span class="world-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+                <span>spawn_world</span>
+                <span class="world-coordinate">X 0 · Y 64 · Z 0</span>
+              </div>
+              <svg class="world-art" viewBox="0 0 640 420" role="img" aria-labelledby="world-title world-desc">
+                <title id="world-title">Pixel-art Minecraft-inspired landscape</title>
+                <desc id="world-desc">Blocky mountains, trees, and a glowing sun.</desc>
+                <defs>
+                  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0" stop-color="#172b3a"></stop>
+                    <stop offset="1" stop-color="#315b55"></stop>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="420" fill="url(#sky)"></rect>
+                <g fill="#d9f99d" shape-rendering="crispEdges">
+                  <rect x="492" y="56" width="72" height="72"></rect>
+                  <rect x="476" y="72" width="104" height="40"></rect>
+                </g>
+                <g fill="#b7d9d0" opacity=".55" shape-rendering="crispEdges">
+                  <rect x="72" y="72" width="96" height="16"></rect>
+                  <rect x="88" y="56" width="64" height="16"></rect>
+                  <rect x="352" y="112" width="80" height="16"></rect>
+                  <rect x="368" y="96" width="48" height="16"></rect>
+                </g>
+                <path d="M0 280 L96 184 L160 240 L256 128 L368 280 Z" fill="#263f46"></path>
+                <path d="M192 280 L320 160 L416 232 L496 144 L640 280 Z" fill="#1d333b"></path>
+                <path d="M0 280 L128 220 L224 280 Z" fill="#35564f"></path>
+                <rect y="280" width="640" height="140" fill="#6b4428"></rect>
+                <rect y="280" width="640" height="24" fill="#67a84f"></rect>
+                <g stroke="#536f3d" stroke-width="4" shape-rendering="crispEdges">
+                  <path d="M0 304 H640 M0 344 H640 M0 384 H640"></path>
+                  <path d="M80 280 V420 M160 280 V420 M240 280 V420 M320 280 V420 M400 280 V420 M480 280 V420 M560 280 V420"></path>
+                </g>
+                <g shape-rendering="crispEdges">
+                  <rect x="112" y="216" width="24" height="64" fill="#6b4428"></rect>
+                  <rect x="80" y="160" width="88" height="64" fill="#3f7d45"></rect>
+                  <rect x="96" y="144" width="56" height="16" fill="#4f9552"></rect>
+                  <rect x="72" y="176" width="16" height="32" fill="#4f9552"></rect>
+                  <rect x="160" y="176" width="16" height="32" fill="#2f6339"></rect>
+                  <rect x="416" y="232" width="20" height="48" fill="#6b4428"></rect>
+                  <rect x="392" y="192" width="68" height="48" fill="#3f7d45"></rect>
+                  <rect x="408" y="176" width="36" height="16" fill="#4f9552"></rect>
+                </g>
+                <g shape-rendering="crispEdges">
+                  <rect x="512" y="320" width="48" height="48" fill="#8a5a35"></rect>
+                  <rect x="520" y="328" width="12" height="12" fill="#7ee2a8"></rect>
+                  <rect x="540" y="344" width="12" height="12" fill="#7ee2a8"></rect>
+                </g>
+              </svg>
+              <div class="world-card-footer">
+                <span><span class="status-dot"></span> Server online</span>
+                <span>Java 1.21+</span>
+              </div>
+            </div>
+            <div class="floating-card floating-card-top" aria-hidden="true">
+              <span class="floating-icon">◆</span>
+              <div><strong>Custom events</strong><small>Every week</small></div>
+            </div>
+            <div class="floating-card floating-card-bottom" aria-hidden="true">
+              <span class="floating-icon floating-icon-green">✓</span>
+              <div><strong>Community first</strong><small>Be kind, build big</small></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section features" id="features">
+        <div class="container">
+          <div class="section-heading">
+            <p class="eyebrow">Pick your adventure</p>
+            <h2>More than just another server.</h2>
+            <p>Jump into a world built for every kind of player.</p>
+          </div>
+          <div class="feature-grid">
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="m12 3 9 5-9 5-9-5 9-5Z"></path>
+                  <path d="m3 12 9 5 9-5M3 16l9 5 9-5"></path>
+                </svg>
+              </div>
+              <h3>Survival</h3>
+              <p>Gather resources, build a base, and prove yourself in a balanced survival world.</p>
+              <span class="feature-tag">Classic Minecraft</span>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="M3 15h18l-3 6H6l-3-6Z"></path>
+                  <path d="M7 15V9h10v6M12 9V4"></path>
+                  <path d="M9 4h6"></path>
+                </svg>
+              </div>
+              <h3>Skyblock</h3>
+              <p>Start on a tiny island, expand your empire, and climb the leaderboards.</p>
+              <span class="feature-tag">Progress &amp; prestige</span>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <path d="m14 5 5 5L8 21H3v-5L14 5Z"></path>
+                  <path d="m12 7 5 5M3 21h18"></path>
+                </svg>
+              </div>
+              <h3>Creative</h3>
+              <p>Build without limits in a relaxed world made for big ideas and bigger builds.</p>
+              <span class="feature-tag">Build without limits</span>
+            </article>
+            <article class="feature-card">
+              <div class="feature-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                  <rect x="3" y="5" width="18" height="16" rx="2"></rect>
+                  <path d="M16 3v4M8 3v4M3 11h18M8 15h3M8 18h7"></path>
+                </svg>
+              </div>
+              <h3>Events</h3>
+              <p>Take part in weekly competitions, community builds, and server-wide challenges.</p>
+              <span class="feature-tag">Play together</span>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="section community" id="community">
+        <div class="container community-grid">
+          <div>
+            <p class="eyebrow">Community first</p>
+            <h2>Good players.<br />Great worlds.</h2>
+            <p class="section-text">Minecraft is better together. Come for the game modes, stay for the people, and help make the server a place everyone can enjoy.</p>
+            <ul class="check-list">
+              <li><span aria-hidden="true">✓</span> Active, friendly staff</li>
+              <li><span aria-hidden="true">✓</span> Regular community events</li>
+              <li><span aria-hidden="true">✓</span> Room for every build style</li>
+            </ul>
+          </div>
+          <div class="community-card">
+            <div class="community-card-icon" aria-hidden="true">✦</div>
+            <h3>Your next build starts here.</h3>
+            <p>Copy the server address and jump into the world.</p>
+            <button class="button button-primary" type="button" data-copy-ip>Copy server IP</button>
+            <code class="community-ip">play.yourserver.net</code>
+          </div>
+        </div>
+      </section>
+
+      <section class="section faq" id="faq">
+        <div class="container faq-grid">
+          <div class="section-heading">
+            <p class="eyebrow">Need to know</p>
+            <h2>Frequently asked questions.</h2>
+            <p>Everything you need before your first spawn.</p>
+          </div>
+          <div class="faq-list">
+            <details>
+              <summary>How do I join the server?<span aria-hidden="true">+</span></summary>
+              <p>Copy the server address above, open Minecraft, choose Multiplayer, then Add Server and paste the address.</p>
+            </details>
+            <details>
+              <summary>Which Minecraft edition is supported?<span aria-hidden="true">+</span></summary>
+              <p>The server uses Java Edition 1.21 or newer.</p>
+            </details>
+            <details>
+              <summary>Is it free to play?<span aria-hidden="true">+</span></summary>
+              <p>Yes. You only need a licensed Minecraft Java Edition account.</p>
+            </details>
+            <details>
+              <summary>Can I suggest a feature or report a problem?<span aria-hidden="true">+</span></summary>
+              <p>Yes. Message a staff member in-game and the team will take a look.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta" id="join-cta">
+        <div class="container cta-inner">
+          <div>
+            <p class="eyebrow">Ready when you are</p>
+            <h2>Your world is waiting.</h2>
+          </div>
+          <button class="button button-dark" type="button" data-copy-ip>Copy server IP <span aria-hidden="true">→</span></button>
         </div>
       </section>
     </main>
-    <footer id="features">MCServer is not affiliated with Mojang or Microsoft.</footer>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <a class="brand" href="#home" aria-label="MCServer home">
+          <span class="brand-mark" aria-hidden="true"><span></span></span>
+          <span>MC<span class="brand-accent">SERVER</span></span>
+        </a>
+        <p>MCServer is not affiliated with Mojang or Microsoft.</p>
+        <a href="#home">Back to top ↑</a>
+      </div>
+    </footer>
+    <div class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
   </body>
 </html>
